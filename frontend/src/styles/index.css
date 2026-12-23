@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mv-primary: #1560BD;
+  --mv-primary-rgb: 21 96 189;
+  --mv-primary-hover: #103F7D;
+  --mv-primary-hover-rgb: 16 63 125;
+  --mv-secondary: #3B82F6;
+  --mv-secondary-rgb: 59 130 246;
+  --mv-primary-soft: #E8F0FC;
+  --mv-bg: #F5F7FB;
+  --mv-card: #FFFFFF;
+  --mv-text: #172B4D;
+  --mv-text-muted: #64748B;
+  --mv-border: #E2E8F0;
+  --mv-accent: #1560BD;
+}
+
+.dark {
+  --mv-primary-soft: rgba(96, 165, 250, 0.16);
+  --mv-bg: #0B1220;
+  --mv-card: #131E30;
+  --mv-text: #F1F5F9;
+  --mv-text-muted: #94A3B8;
+  --mv-border: #1E293B;
+  --mv-accent: #60A5FA;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--mv-bg);
+    color: var(--mv-text);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--mv-primary);
+  }
+}
+
+@layer components {
+  .mv-card {
+    background-color: var(--mv-card);
+    border: 1px solid var(--mv-border);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px 0 rgba(23, 43, 77, 0.04);
+  }
+
+  .mv-btn-primary {
+    background-color: var(--mv-primary);
+    color: #ffffff;
+    transition: background-color 150ms ease;
+  }
+  .mv-btn-primary:hover {
+    background-color: var(--mv-primary-hover);
+  }
+
+  .mv-btn-outline {
+    border: 1px solid var(--mv-primary);
+    color: var(--mv-accent);
+    background-color: var(--mv-card);
+    transition: background-color 150ms ease;
+  }
+  .mv-btn-outline:hover {
+    background-color: var(--mv-primary-soft);
+  }
+}
